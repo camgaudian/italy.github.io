@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs><clipPath id="r"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <g clip-path="url(#r)">
+  <rect width="512" height="512" fill="#FBF7EF"/>
+  <circle cx="178" cy="196" r="64" fill="#F6D99B"/>
+  <rect y="330" width="512" height="182" fill="#3E86B5"/>
+  <path d="M96 392h44M60 430h56M120 460h40" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".45"/>
+  <g transform="translate(150 352)">
+    <path d="M-40 22h80l-14 16h-52z" fill="#FBF7EF"/>
+    <path d="M-2 -52v70h-34z" fill="#CD212A"/>
+    <path d="M4 -38v56h26z" fill="#FFFFFF"/>
+  </g>
+  <path d="M190 512Q226 330 306 272Q362 234 420 248Q482 262 512 300V512Z" fill="#4FA866"/>
+  <rect x="262" y="236" width="58" height="80" fill="#FFFFFF"/>
+  <rect x="318" y="206" width="56" height="100" fill="#FFF3DC"/>
+  <rect x="372" y="232" width="52" height="80" fill="#F6E3B4"/>
+  <g fill="#CD212A">
+    <rect x="258" y="228" width="66" height="12"/>
+    <path d="M318 206a28 28 0 0 1 56 0z"/>
+    <rect x="368" y="224" width="60" height="12"/>
+  </g>
+  <g fill="#2B3A33" opacity=".55">
+    <rect x="276" y="252" width="10" height="16" rx="2"/><rect x="298" y="252" width="10" height="16" rx="2"/>
+    <rect x="334" y="222" width="10" height="16" rx="2"/><rect x="350" y="222" width="10" height="16" rx="2"/>
+    <rect x="388" y="248" width="10" height="16" rx="2"/><rect x="404" y="248" width="10" height="16" rx="2"/>
+  </g>
+  <path d="M210 512Q238 378 306 348Q404 316 512 336V512Z" fill="#008C45"/>
+  </g>
+</svg>

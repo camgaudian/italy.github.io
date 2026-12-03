@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Andiamo in Italia</title>
+  <meta name="description" content="Counting down to our family trip to Italy.">
+  <meta name="theme-color" content="#FBF7EF">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Italia">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Social preview -->
+  <meta property="og:title" content="Andiamo in Italia">
+  <meta property="og:description" content="Counting down to our family trip to Italy.">
+  <meta property="og:image" content="https://italy.gaudian.dev/icons/icon-512.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="flag" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="eyebrow">Our family trip</p>
+      <h1>Andiamo in <em>Italia</em></h1>
+      <p class="depart">Wheels up <time datetime="2027-05-29T20:20-05:00">Saturday, May 29, 2027</time> &middot; 8:20&nbsp;PM&nbsp;Central</p>
+      <p class="local" id="local-time" hidden></p>
+    </header>
+
+    <section class="countdown ticket" id="countdown" aria-label="Time until departure">
+      <div class="ticket-main">
+        <div class="ticket-top">
+          <span class="t-label t-green">Boarding in</span>
+          <svg class="t-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>
+        </div>
+        <div class="t-days">
+          <span class="t-days-num" id="cd-days">--</span>
+          <span class="t-label" id="cd-days-label">days</span>
+        </div>
+        <div class="t-route">
+          <div><span class="t-label">From</span><b>Home</b></div>
+          <span class="t-path" aria-hidden="true"></span>
+          <div class="t-right"><span class="t-label">To</span><b>Italia</b></div>
+        </div>
+        <div class="t-meta">
+          <div><span class="t-label">Date</span><b>29 May 2027</b></div>
+          <div class="t-right"><span class="t-label">Departs</span><b>8:20 PM</b></div>
+        </div>
+      </div>
+      <div class="ticket-stub">
+        <div class="t-unit"><span class="t-num" id="cd-hours">--</span><span class="t-label">hrs</span></div>
+        <div class="t-unit"><span class="t-num" id="cd-mins">--</span><span class="t-label">min</span></div>
+        <div class="t-unit"><span class="t-num" id="cd-secs">--</span><span class="t-label">sec</span></div>
+        <span class="t-barcode" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="done" id="done" hidden>
+      <p class="done-title">Buon viaggio!</p>
+      <p class="done-sub">We're on our way. Ci vediamo in Italia.</p>
+    </section>
+
+    <section class="card phrase" aria-labelledby="phrase-heading">
+      <div class="phrase-top">
+        <h2 id="phrase-heading" class="card-label">Phrase of the day</h2>
+        <span class="phrase-count" id="phrase-count"></span>
+      </div>
+      <div class="phrase-body" id="phrase-body" aria-live="polite">
+        <div class="phrase-head">
+          <p class="phrase-it" id="phrase-it" lang="it"></p>
+          <button type="button" class="tip-btn" id="tip-btn" aria-expanded="false" aria-controls="phrase-tip" aria-label="Show travel tip" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
+          </button>
+          <div class="phrase-tip" id="phrase-tip" role="note">
+            <span class="tip-label">Tip</span>
+            <span id="phrase-tip-text"></span>
+          </div>
+        </div>
+        <p class="phrase-say"><span class="say-label">Say it</span> <span id="phrase-say"></span></p>
+        <p class="phrase-en" id="phrase-en"></p>
+      </div>
+      <div class="phrase-actions">
+        <button type="button" class="btn ghost" id="phrase-prev" aria-label="Previous phrase">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button type="button" class="btn speak" id="phrase-speak" hidden aria-pressed="false">
+          <svg class="speak-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="speak-text">Hear it</span>
+        </button>
+        <button type="button" class="btn ghost" id="phrase-next" aria-label="Next phrase">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <div class="install-chip" id="install-chip" hidden>
+      <button type="button" class="chip-main" id="install-open" aria-haspopup="dialog">
+        <img src="icons/icon.svg" alt="" width="28" height="28">
+        <span>Add to your home screen</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button type="button" class="chip-close" id="install-dismiss" aria-label="Hide this tip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </main>
+
+  <dialog class="sheet" id="install-dialog" aria-labelledby="install-heading">
+    <div class="sheet-inner" tabindex="-1" autofocus>
+      <button type="button" class="install-close" id="install-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="install-head">
+        <img src="icons/icon.svg" alt="" width="44" height="44">
+        <div>
+          <h2 id="install-heading">Add it to your home screen</h2>
+          <p>Open the countdown like an app, in one tap.</p>
+        </div>
+      </div>
+      <button type="button" class="btn primary" id="install-btn" hidden>Install the app</button>
+      <ol class="install-steps" id="install-steps"></ol>
+      <label class="install-device">
+        <span>Showing steps for</span>
+        <select id="install-device"></select>
+      </label>
+    </div>
+  </dialog>
+
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <defs>
+        <pattern id="windows" width="22" height="26" patternUnits="userSpaceOnUse">
+          <rect x="8" y="9" width="5" height="8" rx="1" fill="#2B3A33" opacity=".4"/>
+        </pattern>
+      </defs>
+      <circle cx="600" cy="118" r="54" fill="#F6D99B"/>
+      <path d="M0 232 Q200 160 420 192 Q600 222 760 200 Q900 180 1100 150 Q1300 128 1440 160 V320 H0Z" fill="#B9D8B4"/>
+      <rect y="252" width="1440" height="68" fill="#3E86B5"/>
+      <path d="M420 272 h40 M500 286 h60 M600 300 h44 M300 296 h50 M700 280 h36 M1200 300 h50 M1320 286 h40" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+      <g transform="translate(520 250)">
+        <path d="M-22 14 h44 l-8 9 h-28z" fill="#FBF7EF"/>
+        <path d="M0 -26 v38 h-18z" fill="#CD212A"/>
+        <path d="M3 -18 v30 h14z" fill="#FFFFFF"/>
+      </g>
+      <path d="M0 320 V214 Q90 184 190 194 Q300 204 380 240 Q440 264 520 276 L540 320Z" fill="#00663A"/>
+      <g fill="#0E4A2A">
+        <ellipse cx="110" cy="176" rx="9" ry="34"/>
+        <ellipse cx="132" cy="182" rx="7" ry="26"/>
+        <ellipse cx="250" cy="182" rx="8" ry="30"/>
+      </g>
+      <path d="M780 320 Q850 150 950 100 Q1020 62 1080 80 Q1160 100 1240 150 Q1340 200 1440 190 V320Z" fill="#4FA866"/>
+      <g>
+        <rect x="905" y="120" width="52" height="60" fill="#FFFFFF"/>
+        <rect x="955" y="102" width="44" height="60" fill="#FFF3DC"/>
+        <rect x="1040" y="56" width="18" height="84" fill="#F6E3B4"/>
+        <path d="M1040 56 l9 -14 l9 14z" fill="#CD212A"/>
+        <rect x="995" y="78" width="42" height="80" fill="#FFFFFF"/>
+        <path d="M997 80 a19 19 0 0 1 38 0z" fill="#CD212A"/>
+        <rect x="1056" y="95" width="46" height="55" fill="#F6E3B4"/>
+        <rect x="1100" y="115" width="40" height="50" fill="#FFF3DC"/>
+        <rect x="872" y="140" width="40" height="60" fill="#F6E3B4"/>
+        <rect x="830" y="162" width="46" height="50" fill="#FFF3DC"/>
+        <rect x="850" y="195" width="50" height="42" fill="#FFFFFF"/>
+        <rect x="900" y="175" width="46" height="50" fill="#F6E3B4"/>
+        <rect x="945" y="155" width="50" height="60" fill="#FFF3DC"/>
+        <rect x="1000" y="150" width="48" height="60" fill="#FFFFFF"/>
+        <rect x="1046" y="140" width="50" height="60" fill="#FFF3DC"/>
+        <rect x="1094" y="160" width="46" height="50" fill="#F6E3B4"/>
+        <rect x="1138" y="150" width="40" height="60" fill="#FFFFFF"/>
+        <g fill="url(#windows)">
+          <rect x="905" y="120" width="52" height="60"/>
+          <rect x="955" y="102" width="44" height="60"/>
+          <rect x="1056" y="95" width="46" height="55"/>
+          <rect x="1100" y="115" width="40" height="50"/>
+          <rect x="872" y="140" width="40" height="60"/>
+          <rect x="830" y="162" width="46" height="50"/>
+          <rect x="850" y="195" width="50" height="42"/>
+          <rect x="900" y="175" width="46" height="50"/>
+          <rect x="945" y="155" width="50" height="60"/>
+          <rect x="1000" y="150" width="48" height="60"/>
+          <rect x="1046" y="140" width="50" height="60"/>
+          <rect x="1094" y="160" width="46" height="50"/>
+          <rect x="1138" y="150" width="40" height="60"/>
+        </g>
+        <g fill="#CD212A">
+          <rect x="903" y="116" width="56" height="6"/>
+          <rect x="1098" y="111" width="44" height="6"/>
+          <rect x="870" y="136" width="44" height="6"/>
+          <rect x="943" y="151" width="54" height="6"/>
+          <rect x="1092" y="156" width="50" height="6"/>
+        </g>
+      </g>
+      <path d="M760 320 L776 266 Q820 242 900 234 L1150 214 Q1260 204 1440 226 V320Z" fill="#008C45"/>
+    </svg>
+    <footer class="foot">
+      <p>Ci vediamo in Italia</p>
+      <button type="button" class="foot-link" id="install-reopen" hidden>Add to home screen</button>
+    </footer>
+  </div>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="phrases.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
